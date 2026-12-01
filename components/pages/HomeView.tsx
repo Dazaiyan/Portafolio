@@ -2,7 +2,6 @@
 
 import type { ReactNode } from "react";
 import { useEffect, useRef, useState } from "react";
-import { useTheme } from "next-themes";
 import { SectionTitle } from "@/components/SectionTitle";
 import { Tag } from "@/components/Tag";
 import { useLocale } from "@/components/locale-provider";
@@ -40,30 +39,20 @@ const revealClass = (visible: boolean) => `transition-all duration-700 ${visible
 
 export function HomeView() {
   const { content, locale } = useLocale();
-  const { resolvedTheme } = useTheme();
   const isSpanish = locale === "es";
   const infoLabels = {
     phone: isSpanish ? "Teléfono" : "Phone",
-    city: isSpanish ? "Ciudad" : "City",
+    citizenship: isSpanish ? "Nacionalidad" : "Nationality",
     email: "Email",
-    id: isSpanish ? "Cédula" : "ID",
     role: isSpanish ? "Rol actual" : "Current role",
   };
 
-  const [mounted, setMounted] = useState(false);
   const [profileRef, profileVisible] = useReveal<HTMLElement>();
   const [educationRef, educationVisible] = useReveal<HTMLDivElement>();
   const [certRef, certVisible] = useReveal<HTMLDivElement>();
   const [languagesRef, languagesVisible] = useReveal<HTMLElement>();
   const [projectsRef, projectsVisible] = useReveal<HTMLDivElement>();
   const [contactRef, contactVisible] = useReveal<HTMLDivElement>(); 
-
-  useEffect(() => {
-    setMounted(true);
-  }, []);
-
-  const activeTheme = (mounted ? resolvedTheme : "light") ?? "light";
-  const showDarkProfile = activeTheme === "dark";
 
   return (
     <div className="space-y-14">
@@ -72,7 +61,7 @@ export function HomeView() {
         <div className="grid gap-10 lg:grid-cols-[minmax(0,1.3fr)_minmax(0,1fr)]">
           <div className="space-y-5">
             <p className="text-sm text-muted">{content.personalInfo.city}</p>
-            <h1 className="text-4xl font-semibold tracking-tight text-[var(--foreground)]">{content.personalInfo.name}</h1>
+            <h2 className="text-4xl font-semibold tracking-tight text-[var(--foreground)]">{content.personalInfo.name}</h2>
             <p className="text-lg font-medium text-[var(--foreground)]">{content.personalInfo.currentRole}</p>
             <p className="max-w-2xl text-base leading-relaxed text-muted">{content.about}</p>
             <div className="flex flex-wrap gap-3 pt-2">
@@ -94,7 +83,7 @@ export function HomeView() {
                 alt={content.personalInfo.name}
                 fill
                 sizes="18rem"
-                className={`rounded-xl object-cover object-[10%_10%] shadow-soft transition-opacity duration-500 ease-in-out ${showDarkProfile ? "opacity-0" : "opacity-100"}`}
+                className="rounded-xl object-cover object-[10%_10%] shadow-soft dark:hidden"
                 priority
               />
               <Image
@@ -102,15 +91,15 @@ export function HomeView() {
                 alt={content.personalInfo.name}
                 fill
                 sizes="18rem"
-                className={`rounded-xl object-cover object-[10%_10%] shadow-soft transition-opacity duration-500 ease-in-out ${showDarkProfile ? "opacity-100" : "opacity-0"}`}
+                className="hidden rounded-xl object-cover object-[10%_10%] shadow-soft dark:block"
                 priority
               />
             </div>
           </div>
         </div>
         <div className="grid gap-4 rounded-2xl border border-white/20 bg-white/10 p-6 backdrop-blur-md md:grid-cols-2">
-          <InfoRow label={infoLabels.phone} value={content.personalInfo.phone} />
-          <InfoRow label={infoLabels.city} value={content.personalInfo.city} />
+          <InfoRow label={infoLabels.phone} value={<a href={content.personalInfo.phoneHref} className="link-underline">{content.personalInfo.phone}</a>} />
+          <InfoRow label={isSpanish ? "Dirección" : "Address"} value={`${content.personalInfo.address}, ${isSpanish ? "Irlanda" : "Ireland"}`} />
           <InfoRow
             label={infoLabels.email}
             value={
@@ -119,8 +108,8 @@ export function HomeView() {
               </a>
             }
           />
-          <InfoRow label={infoLabels.id} value={content.personalInfo.idNumber} />
           <InfoRow label={infoLabels.role} value={content.personalInfo.currentRole} />
+          <InfoRow label={infoLabels.citizenship} value={content.personalInfo.citizenship} />
         </div>
       </section>
 

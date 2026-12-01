@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import { profile } from "@/data/content";
 import { Github, Linkedin, Mail, ChevronDown } from "lucide-react";
 import { useLocale } from "./locale-provider";
 import TextType from "./TextType";
@@ -9,7 +10,7 @@ export function Hero() {
   const { content } = useLocale();
 
   return (
-    <section className="relative flex min-h-[calc(100vh-80px)] flex-col items-center justify-center bg-slate-50 px-4 py-16 text-slate-900">
+    <section className="relative flex min-h-[calc(100vh-80px)] flex-col items-center justify-center px-4 py-16 text-slate-900">
       <div className="max-w-3xl text-center">
         <p className="text-sm uppercase tracking-[0.4em] text-slate-500">{content.hero.eyebrow}</p>
         <h1 className="mt-4 text-4xl font-semibold tracking-tight text-slate-900 sm:text-5xl lg:text-6xl">{content.hero.title}</h1>
@@ -40,7 +41,7 @@ export function Hero() {
         </div>
         <div className="mt-8 flex items-center justify-center gap-5 text-slate-700">
           <Link
-            href="https://github.com/Dazaiyan"
+            href={profile.github}
             target="_blank"
             rel="noreferrer"
             className="rounded-full border border-transparent p-2 transition hover:border-slate-300 hover:text-slate-900"
@@ -49,7 +50,7 @@ export function Hero() {
             <Github className="h-5 w-5" />
           </Link>
           <Link
-            href="https://www.linkedin.com/in/juan-daza-b40216346?utm_source=share&utm_campaign=share_via&utm_content=profile&utm_medium=ios_app"
+            href={profile.linkedin}
             target="_blank"
             rel="noreferrer"
             className="rounded-full border border-transparent p-2 transition hover:border-slate-300 hover:text-slate-900"
@@ -58,7 +59,7 @@ export function Hero() {
             <Linkedin className="h-5 w-5" />
           </Link>
           <Link
-            href="mailto:jusedame@hotmail.com"
+            href={`mailto:${content.email}`}
             className="rounded-full border border-transparent p-2 transition hover:border-slate-300 hover:text-slate-900"
             aria-label="Email"
           >

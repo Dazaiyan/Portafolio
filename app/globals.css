@@ -105,3 +105,17 @@ html {
 .link-underline:hover::after {
   transform: scaleX(1);
 }
+
+.welcome-intro {
+  animation: welcome-intro 1.9s ease both;
+}
+
+body:focus-within .welcome-intro {
+  visibility: hidden;
+}
+
+@keyframes welcome-intro {
+  0% { opacity: 0; }
+  15%, 65% { opacity: 1; }
+  100% { opacity: 0; visibility: hidden; }
+}

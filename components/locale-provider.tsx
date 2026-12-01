@@ -19,10 +19,11 @@ export function LocaleProvider({ children }: { children: React.ReactNode }) {
   const [locale, setLocaleState] = useState<Locale>("en");
 
   useEffect(() => {
-    const stored = (typeof window !== "undefined" ? window.localStorage.getItem(STORAGE_KEY) : null) as Locale | null;
-    if (stored === "es" || stored === "en") {
-      setLocaleState(stored);
-    }
+    const frame = requestAnimationFrame(() => {
+      const stored = window.localStorage.getItem(STORAGE_KEY);
+      if (stored === "es" || stored === "en") setLocaleState(stored);
+    });
+    return () => cancelAnimationFrame(frame);
   }, []);
 
   const setLocale = (next: Locale) => {
@@ -31,6 +32,10 @@ export function LocaleProvider({ children }: { children: React.ReactNode }) {
       window.localStorage.setItem(STORAGE_KEY, next);
     }
   };
+
+  useEffect(() => {
+    document.documentElement.lang = locale;
+  }, [locale]);
 
   const toggleLocale = () => {
     setLocale(locale === "en" ? "es" : "en");

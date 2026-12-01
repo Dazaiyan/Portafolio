@@ -1,29 +1,32 @@
 "use client";
 
-import { Github, Linkedin, Instagram, Mail, ArrowUpRight, Youtube, Twitter, MessageCircle, Send } from "lucide-react";
+import { Github, Linkedin, Instagram, Mail, ArrowUpRight, Youtube, Twitter, Phone } from "lucide-react";
+import { profile } from "@/data/content";
 import { useLocale } from "./locale-provider";
 
 const socials = [
-  { label: "GitHub", href: "https://github.com/Dazaiyan", icon: <Github className="h-5 w-5" /> },
+  { label: "GitHub", href: profile.github, icon: <Github className="h-5 w-5" /> },
   {
     label: "LinkedIn",
-    href: "https://www.linkedin.com/in/juan-daza-b40216346?utm_source=share&utm_campaign=share_via&utm_content=profile&utm_medium=ios_app",
+    href: profile.linkedin,
     icon: <Linkedin className="h-5 w-5" />,
   },
-  { label: "WhatsApp", href: "https://wa.me/593987156456", icon: <MessageCircle className="h-5 w-5" /> },
   {
     label: "Instagram",
     href: "https://www.instagram.com/dazetaa?igsh=djc3ZXg0bDhvZXBz&utm_source=qr",
     icon: <Instagram className="h-5 w-5" />,
   },
-  { label: "Telegram", href: "https://t.me/+593987156456", icon: <Send className="h-5 w-5" /> },
-  { label: "Email", href: "mailto:jusedame@hotmail.com", icon: <Mail className="h-5 w-5" /> },
+  { label: "Email", href: `mailto:${profile.email}`, icon: <Mail className="h-5 w-5" /> },
   { label: "YouTube", href: "https://www.youtube.com/channel/UCdyFfPKrKJRWCHrfRPaUJGQ", icon: <Youtube className="h-5 w-5" /> },
   { label: "X (Twitter)", href: "https://x.com/juandaza2004?s=21", icon: <Twitter className="h-5 w-5" /> },
 ];
 
 export function SocialLinksSection() {
   const { locale } = useLocale();
+  const links = [
+    ...socials,
+    { label: locale === "es" ? "Teléfono" : "Phone", href: profile.phoneHref, icon: <Phone className="h-5 w-5" /> },
+  ];
   const title = locale === "es" ? "Mis redes sociales" : "Social Profiles";
   const eyebrow = locale === "es" ? "Redes" : "Social";
 
@@ -36,11 +39,11 @@ export function SocialLinksSection() {
         </div>
 
         <div className="mt-12 grid gap-10 sm:grid-cols-2 lg:grid-cols-4">
-          {socials.map((social) => (
+          {links.map((social) => (
             <a
               key={social.label}
               href={social.href}
-              target="_blank"
+              target={social.href.startsWith("https:") ? "_blank" : undefined}
               rel="noreferrer"
               className="flex items-center justify-between text-slate-900 transition hover:translate-x-1 hover:opacity-80"
             >

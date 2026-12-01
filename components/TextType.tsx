@@ -1,6 +1,6 @@
 "use client";
 
-import { createElement, useCallback, useEffect, useMemo, useRef, useState } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import type { ElementType, HTMLAttributes } from "react";
 import { gsap } from "gsap";
 
@@ -30,7 +30,11 @@ type TextTypeProps = {
   reverseMode?: boolean;
 } & HTMLAttributes<HTMLElement>;
 
-function TextType({
+function TextType(props: TextTypeProps) {
+  return <TypingAnimation key={JSON.stringify(props.text)} {...props} />;
+}
+
+function TypingAnimation({
   text,
   as: Component = "div",
   typingSpeed = 50,
@@ -60,7 +64,6 @@ function TextType({
   const containerRef = useRef<HTMLElement | null>(null);
 
   const textArray = useMemo(() => (Array.isArray(text) ? text : [text]), [text]);
-  const textSignature = useMemo(() => textArray.join("||"), [textArray]);
 
   const getRandomSpeed = useCallback(() => {
     if (!variableSpeed) return typingSpeed;
@@ -72,14 +75,6 @@ function TextType({
     if (textColors.length === 0) return;
     return textColors[currentTextIndex % textColors.length];
   };
-
-  useEffect(() => {
-    // reset animation when text changes (e.g., locale switch)
-    setDisplayedText("");
-    setCurrentCharIndex(0);
-    setCurrentTextIndex(0);
-    setIsDeleting(false);
-  }, [textSignature]);
 
   useEffect(() => {
     if (!startOnVisible || !containerRef.current) return;
@@ -102,13 +97,16 @@ function TextType({
   useEffect(() => {
     if (showCursor && cursorRef.current) {
       gsap.set(cursorRef.current, { opacity: 1 });
-      gsap.to(cursorRef.current, {
+      const animation = gsap.to(cursorRef.current, {
         opacity: 0,
         duration: cursorBlinkDuration,
         repeat: -1,
         yoyo: true,
         ease: "power2.inOut",
       });
+      return () => {
+        animation.kill();
+      };
     }
   }, [showCursor, cursorBlinkDuration]);
 
@@ -187,24 +185,24 @@ function TextType({
   const shouldHideCursor =
     hideCursorWhileTyping && (currentCharIndex < textArray[currentTextIndex].length || isDeleting);
 
-  return createElement(
-    Component,
-    {
-      ref: containerRef,
-      className: `inline-block whitespace-pre-wrap tracking-tight ${className}`,
-      ...props,
-    },
+  return (
+    <Component
+      ref={containerRef}
+      className={`inline-block whitespace-pre-wrap tracking-tight ${className}`}
+      {...props}
+    >
     <span className="inline" style={{ color: getCurrentTextColor() || "inherit" }}>
       {displayedText}
-    </span>,
-    showCursor && (
+    </span>
+    {showCursor && (
       <span
         ref={cursorRef}
         className={`ml-1 inline-block opacity-100 ${shouldHideCursor ? "hidden" : ""} ${cursorClassName}`}
       >
         {cursorCharacter}
       </span>
-    )
+    )}
+    </Component>
   );
 }
 

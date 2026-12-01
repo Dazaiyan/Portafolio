@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { profile } from "@/data/content";
 import { Inter } from "next/font/google";
 import "./globals.css";
 import { ThemeProvider } from "@/components/theme-provider";
@@ -11,12 +12,12 @@ const inter = Inter({
 });
 
 export const metadata: Metadata = {
-  metadataBase: new URL("https://dazadev.dev"),
+  metadataBase: new URL(profile.website),
   title: {
-    default: "DazaDev — Portafolio de Juan Daza",
+    default: "Juan Sebastián Daza | Software Engineer | AI Builder | AI solutions",
     template: "%s · DazaDev",
   },
-  description: "Portafolio profesional de Juan Daza: Ingeniería en Software, desarrollo web, backend y soluciones modernas.",
+  description: "Juan Sebastián Daza, software engineer and AI builder based in Dublin, Ireland. Full-stack web and mobile development, LLM integrations and IT support.",
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
